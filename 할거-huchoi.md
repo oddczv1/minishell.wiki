@@ -9,6 +9,7 @@
 7. 내 코드에서 env | grep test 이런 명령어(빌트인 명령어와 실행파일 명령어의 조합일때...) 실행하면 행상태가 되어버림...
 7-1. 위에 문제는 해결했는데, 이번엔 echo test | grep test 명령 실행하면 Binary file (standard input) matches 이런 결과가 떠버림..... 
 7-2. 위 문제는 fork()해서 자식프로세스에서 process_builtin함수를 실행하고 exit(0)으로 자식프로세스를 빠져나가는 방향으로 했는데, 자식프로세스에서 빌트인함수를 실행한 결과가 파이프파일에 써지긴하는데 바이너리로 써지더라... 그래서 process_builtuin만큼은 fork()를 절대 하지 않고 실행하는거로 진행하니 문제가 없어짐.
+7-3. 다른 문제.. echo test | grep test 하니까 Binary file (standard input) matches 결과가 나옴. 알고보니 write(1, "\n", 2) 이 부분에서 2->1로 바꾸니 해결됨. ..... 7-2에서 발견한 원인이 진짜 원인이 아닐수도있음.. 
 8. ls -al | grep test > huchoi.txt 명령어 실행하고 ls 실행하면 당연히 huchoi.txt가 생성된걸 확인할수있음. 그러나 미니셸 프로그램을 빠져나와서 ls를 해보니 huchoi.txt 가 여기도 존재... 이게 맞는지...?
 9. 함수 다 짜고 검증("이 함수는 ~~~한 기능을 수행한다" 라는 명제를 증명한다고 생각하자)하는 시간 꼭 가져보기.
 10. ls -al | gasdasdas | grep test 했을때 2번째 명령어에서 에러메세지 출력하고 중지하는게 맞음. grep test로 넘어가면 안된다는 소리.
